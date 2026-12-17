@@ -4,6 +4,8 @@ const app = express();
 const PORT = 3000;
 
 // Middleware: lets Express read JSON sent in req.body (for POST and PUT)
+const cors = require("cors");
+app.use(cors());
 app.use(express.json());
 let nextId = 3;
 const products = [
