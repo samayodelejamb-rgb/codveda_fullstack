@@ -17,7 +17,7 @@ const sequelize = process.env.DATABASE_URL
       dialectOptions:
         process.env.DB_SSL === "true"
           ? { ssl: { rejectUnauthorized: true } }
-          : {},
+          : { allowPublicKeyRetrieval: true },
     })
   : new Sequelize(
       process.env.DB_NAME,
